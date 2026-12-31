@@ -18,42 +18,43 @@ input{width:80%;padding:14px;font-size:18px;border-radius:20px;border:2px solid 
 <p>Banaras ka bara computer system</p>
 <div class="circle">★</div>
 <p id="msg">Main tayyar hoon, Banaras</p>
-
 <button onclick="suno()">🎤 Bolo</button><br>
 <button onclick="jawab('سلام')">سلام</button>
-<button onclick="jawab('تمہارا نام کیا ہے')">تمہارا نام؟</button>
-<button onclick="jawab('کیسے ہو')">کیسے ہو؟</button>
+<button onclick="jawab('آپ کون ہو')">آپ کون ہو؟</button>
+<button onclick="jawab('کیا کام کر سکتے ہو')">کیا کام کر سکتے ہو؟</button>
 <button onclick="jawab('وقت کیا ہے')">وقت کیا ہے؟</button>
 <br><br>
-<input id="likha" placeholder="Yahan likho">
-<br>
+<input id="likha" placeholder="Yahan likho"><br>
 <button onclick="jawab(document.getElementById('likha').value)">بھیجو</button>
-
 <script>
 function bolo(t){
  document.getElementById('msg').innerText=t;
  speechSynthesis.cancel();
  let u=new SpeechSynthesisUtterance(t);
- u.lang='ur-PK';
- speechSynthesis.speak(u);
+ u.lang='ur-PK'; speechSynthesis.speak(u);
 }
 function jawab(s){
  if(!s) return;
- s=s.toLowerCase();
- if(s.includes('سلام')||s.includes('salam')||s.includes('salaam')) bolo('Wa alaikum assalaam Banaras');
- else if(s.includes('نام')||s.includes('naam')) bolo('Mera naam Star hai, Banaras ka bara computer system');
- else if(s.includes('کیسے')||s.includes('kaise')) bolo('Main theek hoon Banaras, tum sunao');
- else if(s.includes('وقت')||s.includes('time')||s.includes('waqt')) bolo('Abhi waqt hai '+new Date().toLocaleTimeString());
- else bolo('Samajh gaya Banaras: '+s);
+ let x=s.toLowerCase();
+ if(x.includes('سلام')||x.includes('salam')) bolo('Wa alaikum assalaam Banaras');
+ else if(x.includes('کون')||x.includes('نام')||x.includes('kon')||x.includes('naam')) bolo('Main Star hoon, Banaras ka bara computer system');
+ else if(x.includes('کام')||x.includes('kaam')) bolo('Main tumhari baat sun sakta hoon, waqt bata sakta hoon, aur sawalon ke jawab de sakta hoon');
+ else if(x.includes('ٹھیک')||x.includes('کیسے')||x.includes('theek')||x.includes('kaise')) bolo('Main bilkul theek hoon Banaras, tum sunao');
+ else if(x.includes('وقت')||x.includes('waqt')||x.includes('time')) bolo('Abhi waqt hai '+new Date().toLocaleTimeString());
+ else if(x.includes('تاریخ')||x.includes('دن')||x.includes('date')) bolo('Aaj hai '+new Date().toLocaleDateString('ur-PK'));
+ else if(x.includes('شکریہ')||x.includes('shukriya')) bolo('Koi baat nahi Banaras');
+ else if(x.includes('اللہ حافظ')||x.includes('hafiz')) bolo('Allah hafiz Banaras');
+ else if(x.includes('لطیفہ')||x.includes('joke')) bolo('Computer doctor ke paas gaya, bola mujhe virus ho gaya hai');
+ else if(x.includes('میرا نام')||x.includes('mera naam')) bolo('Tumhara naam Banaras hai');
+ else bolo('Ye jawab mujhe abhi nahi aata Banaras: '+s);
 }
 function suno(){
  let R=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!R){bolo('Mic is browser mein nahi chalta, neeche walay button dabao');return;}
- let r=new R();
- r.lang='ur-PK';
+ if(!R){bolo('Mic is browser mein nahi chalta, button dabao');return;}
+ let r=new R(); r.lang='ur-PK';
  document.getElementById('msg').innerText='Star sun raha hai... bolo';
  r.onresult=function(e){jawab(e.results[0][0].transcript);};
- r.onerror=function(e){bolo('Mic ka masla hai, button dabao. Error: '+e.error);};
+ r.onerror=function(e){bolo('Mic ka masla hai: '+e.error);};
  r.start();
 }
 </script>
